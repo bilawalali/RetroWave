@@ -1,0 +1,40 @@
+schema: spec-driven
+
+context: |
+  Project: RetroWave
+  Product: Collaborative retrospective board for software teams (anonymous guest participation via invite link).
+  Purpose: Collect retrospective feedback, discuss sprint output, track improvement measures, and preserve history/PDF reports.
+  Core Categories: Positive, Negative, Measures.
+  Lifecycle: CREATED -> WRITING -> DISCUSSION -> COMPLETED (server-enforced; completed boards are read-only).
+  Tech Stack:
+    - Frontend: React, TypeScript, Vite (React Router proposed; Vitest for component tests, Playwright for E2E)
+    - Backend: NestJS, TypeScript (REST + WebSockets/Socket.IO)
+    - Database: PostgreSQL
+    - Infra: Docker (modular monolith; avoid premature Redis, microservices, or extra infra)
+  Key Invariants:
+    - Feedback is anonymous to other participants and the host; never leak author/session mappings in APIs, PDFs, or logs.
+    - Host role is distinct from participant membership and Done/Not done completion (host counts in denominator).
+    - Backend enforces permissions, visibility, timer state, and lifecycle transitions.
+  Learning Principle:
+    - Build in vertical slices; keep designs simple and explainable without relying on AI.
+
+rules:
+  proposal:
+    - State the user problem, scope boundaries, and any impacted open decisions from the roadmap.
+    - Call out anonymity, permission, and board-lifecycle implications.
+  design:
+    - Document NestJS modules/endpoints/events, PostgreSQL data changes, and React UI/state impact.
+    - Note alternatives considered and why the chosen approach fits a modular monolith.
+  specs:
+    - Include scenarios for permissions, anonymity boundaries, lifecycle states, and failure/edge cases.
+  tasks:
+    - Order as small vertical or layer-grouped steps (DB/model, NestJS, React, tests) aligned with the Definition of Done.
+
+operations:
+  apply:
+    guidance:
+      - Implement small steps and verify linting, type-checking, and relevant tests.
+      - Keep backend as source of truth for state, visibility, and authorization.
+  archive:
+    guidance:
+      - Summarize implemented behavior, schema/API/UI changes, and any remaining open questions.
